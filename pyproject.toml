@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aruba-mcp"
+version = "0.1.0"
+description = "Safe-by-design MCP server for Aruba IMAP mailboxes: OS keyring credentials, draft-only replies (no autonomous send), and no permanent deletion"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Alfonso Pescini"}
+]
+requires-python = ">=3.11"
+keywords = ["mcp", "model-context-protocol", "aruba", "imap", "email", "claude-code", "keyring"]
+dependencies = [
+    "mcp>=1.10,<2",
+    "keyring>=25",
+]
+
+[project.urls]
+Homepage = "https://github.com/onciopescini/aruba-mcp"
+Repository = "https://github.com/onciopescini/aruba-mcp"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+py-modules = ["aruba_common", "server", "setup_account"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
